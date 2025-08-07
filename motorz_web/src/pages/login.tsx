@@ -1,15 +1,13 @@
-import { NextPage } from 'next';
-import Head from 'next/head';
-import { useState } from 'react';
-import { useRouter } from 'next/router';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface LoginFormData {
   email: string;
   password: string;
 }
 
-const LoginPage: NextPage = () => {
-  const router = useRouter();
+const LoginPage: React.FC = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState<LoginFormData>({
     email: '',
     password: '',
@@ -38,7 +36,7 @@ const LoginPage: NextPage = () => {
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       // Redirect to dashboard on success
-      router.push('/admin');
+      navigate('/dashboard');
     } catch (err) {
       setError('Login failed. Please try again.');
     } finally {
@@ -47,13 +45,7 @@ const LoginPage: NextPage = () => {
   };
 
   return (
-    <>
-      <Head>
-        <title>Login | Motorz</title>
-        <meta name="description" content="Login to your Motorz account" />
-      </Head>
-
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full space-y-8">
           <div>
             <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
@@ -113,8 +105,7 @@ const LoginPage: NextPage = () => {
             </div>
           </form>
         </div>
-      </div>
-    </>
+    </div>
   );
 };
 
